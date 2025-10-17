@@ -1,0 +1,307 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>ShopSnap - Fresh Fruit Store</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+  --primary: #27ae60;
+  --secondary: #f9f7f6;
+  --accent: #ff9800;
+  --text: #333;
+  --radius: 8px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--secondary);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+header {
+  background: var(--primary);
+  color: #fff;
+  padding: 18px 0;
+}
+header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 2px;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+nav a:hover,
+nav .cart {
+  color: var(--accent);
+}
+main {
+  margin-top: 0;
+}
+.container {
+  width: 90%;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+#hero {
+  background: linear-gradient(120deg, var(--primary) 55%, var(--accent) 100%);
+  color: #fff;
+  padding: 60px 0 40px 0;
+  text-align: center;
+  border-radius: 0 0 var(--radius) var(--radius);
+  margin-bottom: 32px;
+}
+#hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 14px;
+}
+#hero .btn {
+  background: #fff;
+  color: var(--primary);
+  padding: 12px 32px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background 0.2s, color 0.2s;
+  border: none;
+}
+#hero .btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+section {
+  margin-bottom: 48px;
+}
+#fruits h2 {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 28px;
+}
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  text-align: center;
+  transition: box-shadow 0.2s;
+}
+.card:hover {
+  box-shadow: 0 4px 28px rgba(39,174,96,0.14);
+}
+.card img {
+  width: 100%;
+  max-width: 150px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+}
+.card h3 {
+  margin: 12px 0 8px 0;
+  font-size: 1.3rem;
+}
+.card p {
+  margin: 8px 0 12px 0;
+  color: #666;
+}
+.price {
+  display: block;
+  margin-bottom: 14px;
+  font-weight: bold;
+  color: var(--primary);
+}
+.add-to-cart {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 22px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+.add-to-cart:hover {
+  background: var(--accent);
+}
+#about h2,
+#contact h2 {
+  text-align: center;
+  margin-bottom: 18px;
+}
+#about p {
+  text-align: center;
+  color: #5a5a5a;
+  font-size: 1.15rem;
+  max-width: 670px;
+  margin: 0 auto;
+}
+#contact form {
+  display: flex;
+  flex-direction: column;
+  max-width: 420px;
+  margin: 0 auto;
+  gap: 12px;
+}
+#contact input,
+#contact textarea {
+  padding: 10px;
+  border-radius: var(--radius);
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+#contact textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+#contact .btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#contact .btn:hover {
+  background: var(--accent);
+}
+footer {
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding: 14px 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  margin-top: 38px;
+  font-size: 1rem;
+}
+@media (max-width: 700px) {
+  .container {
+    width: 96%;
+  }
+  #hero h2 {
+    font-size: 2rem;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>ShopSnap</h1>
+      <nav>
+        <ul>
+          <li><a href="#fruits">Fruits</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#cart" class="cart">Cart (<span id="cart-count">0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="hero">
+      <div class="container">
+        <h2>Fresh Fruits Delivered to Your Doorstep</h2>
+        <p>Shop the best selection of fresh, juicy fruits at ShopSnap!</p>
+        <a href="#fruits" class="btn">Shop Now</a>
+      </div>
+    </section>
+    <section id="fruits">
+      <div class="container">
+        <h2>Our Fruits</h2>
+        <div class="grid">
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=400&q=80" alt="Apples">
+            <h3>Apples</h3>
+            <p>Fresh, crunchy apples.</p>
+            <span class="price">$2.50 / lb</span>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Bananas">
+            <h3>Bananas</h3>
+            <p>Sweet, ripe bananas.</p>
+            <span class="price">$1.20 / lb</span>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=400&q=80" alt="Oranges">
+            <h3>Oranges</h3>
+            <p>Juicy, tangy oranges.</p>
+            <span class="price">$2.00 / lb</span>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" alt="Grapes">
+            <h3>Grapes</h3>
+            <p>Seedless, sweet grapes.</p>
+            <span class="price">$3.00 / lb</span>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="about">
+      <div class="container">
+        <h2>About ShopSnap</h2>
+        <p>ShopSnap is your trusted source for the freshest fruits delivered straight to your home. We source high-quality produce from local farms and ensure fast, safe delivery.</p>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="container">
+        <h2>Contact Us</h2>
+        <form>
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 ShopSnap. All rights reserved.</p>
+    </div>
+  </footer>
+  <script>
+    // Simple cart counter logic
+    let cartCount = 0;
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cartCount++;
+        document.getElementById('cart-count').textContent = cartCount;
+        btn.textContent = "Added!";
+        setTimeout(() => { btn.textContent = "Add to Cart"; }, 1000);
+      });
+    });
+  </script>
+</body>
+</html>
